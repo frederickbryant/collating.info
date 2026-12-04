@@ -309,7 +309,7 @@ function initLiquidBackground() {
                 hexToRgb(s.getPropertyValue('--blob-5').trim() || '#64748b')
             ];
             const p5 = themeState.palette[4];
-            themeState.textColor = `rgb(${p5.r}, ${p5.g}, ${p5.b})`;
+            themeState.textColor = `rgba(${p5.r}, ${p5.g}, ${p5.b}, 0.55)`;
             themeState.lastIsDark = isDark;
         }
     }
