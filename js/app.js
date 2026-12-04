@@ -209,14 +209,21 @@ function initLiquidBackground() {
             vec2 st = gl_FragCoord.xy / u_resolution.xy;
             float ratio = u_resolution.x / u_resolution.y;
             vec2 adjustedSt = st * vec2(ratio, 1.0);
-            float slowTime = u_time * 0.4;
+            float slowTime = u_time * 0.15;
+
+            // Cursor interaction: pull/distort flow toward the mouse with radial falloff
+            vec2 mouseSt = u_mouse / u_resolution.xy;
+            vec2 toMouse = mouseSt - st;
+            float distToMouse = length(toMouse);
+            float mouseInfluence = exp(-distToMouse * 3.5) * 0.12;
+            vec2 mouseDir = normalize(toMouse);
 
             // Layer 1: Broad Diagonal Flow
-            vec2 flowA = adjustedSt * 0.6 + vec2(slowTime * 0.1, slowTime * 0.05);
+            vec2 flowA = adjustedSt * 0.6 + vec2(slowTime * 0.04, slowTime * 0.02) + mouseDir * mouseInfluence;
             float n1 = snoise(flowA) * 0.5 + 0.5;
 
             // Layer 2: Distortion & Wispiness
-            vec2 flowB = adjustedSt * 0.8 - vec2(slowTime * 0.05, slowTime * 0.08) + n1 * 0.2;
+            vec2 flowB = adjustedSt * 0.8 - vec2(slowTime * 0.02, slowTime * 0.03) + mouseDir * mouseInfluence * 0.5 + n1 * 0.2;
             float n2 = snoise(flowB) * 0.5 + 0.5;
 
             // Lush, Continuous Gradient (No bands, no halos)
