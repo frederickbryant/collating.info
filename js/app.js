@@ -956,12 +956,24 @@ function initSmartNavbar() {
 }
 
 function initTheme() {
+    const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const applySystemTheme = (isDark) => {
+        document.documentElement.classList.toggle('dark-mode', isDark);
+    };
+
+    applySystemTheme(colorSchemeQuery.matches);
+
+    if (typeof colorSchemeQuery.addEventListener === 'function') {
+        colorSchemeQuery.addEventListener('change', (e) => applySystemTheme(e.matches));
+    } else if (typeof colorSchemeQuery.addListener === 'function') {
+        colorSchemeQuery.addListener((e) => applySystemTheme(e.matches));
+    }
+
     const toggle = document.getElementById('theme-toggle');
     if (!toggle) return;
 
     toggle.addEventListener('click', () => {
         document.documentElement.classList.toggle('dark-mode');
-        localStorage.theme = document.documentElement.classList.contains('dark-mode') ? 'dark' : 'light';
     });
 
     // Scroll Rotation (High-Performance Ticker version)
