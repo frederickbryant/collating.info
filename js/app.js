@@ -134,7 +134,15 @@ if ('scrollRestoration' in history) {
 }
 window.scrollTo(0, 0);
 
+window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) {
+        window.scrollTo(0, 0);
+    }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
+    window.scrollTo(0, 0);
+
     // 1. Force Interface to stay hidden during loader time via JS
     gsap.set(['#main-content', '.glass-footer'], { opacity: 0 });
 
@@ -238,6 +246,7 @@ function initLoader() {
             duration: 0.9,
             ease: "power2.inOut",
             onComplete: () => {
+                document.documentElement.classList.remove('is-loading');
                 loader.style.display = 'none';
                 loaderTimelines.forEach(tl => tl.kill());
                 loaderTimelines.length = 0;
@@ -264,6 +273,8 @@ function initLoader() {
             ease: "apple-glass",
             onStart: function() {
                 if (!state.interfaceRevealed) {
+                    document.documentElement.classList.remove('is-loading');
+                    window.scrollTo(0, 0);
                     state.interfaceRevealed = true;
                     initScrollAnimations();
                 }
@@ -677,6 +688,7 @@ async function loadContent() {
     try {
         state.posts = typeof blogPosts !== 'undefined' ? blogPosts : [];
         filterContent('all', { preserveRoute: true });
+        window.scrollTo(0, 0);
         setTimeout(() => {
             updateNavIndicator();
             syncRouteFromLocation({ instant: !state.interfaceRevealed });

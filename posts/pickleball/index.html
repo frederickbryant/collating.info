@@ -19,9 +19,13 @@
     <meta name="robots" content="index, follow">
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     
-    <!-- High-Priority Theme Detection (Prevents Light-Flash) -->
+    <!-- High-Priority Theme & Scroll Restoration Lock -->
     <script>
         (function() {
+            if ('scrollRestoration' in history) {
+                history.scrollRestoration = 'manual';
+            }
+            document.documentElement.classList.add('is-loading');
             localStorage.removeItem('theme');
             const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
             document.documentElement.classList.toggle('dark-mode', systemDark);
@@ -29,7 +33,7 @@
     </script>
     
     <!-- CSS -->
-    <link rel="stylesheet" href="../../css/style.css?v=7">
+    <link rel="stylesheet" href="../../css/style.css?v=8">
     
     <!-- CDN Dependencies -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
@@ -212,7 +216,7 @@
     </footer>
 
     <!-- Scripts -->
-    <script defer src="../../js/data.js?v=7"></script>
-    <script defer src="../../js/app.js?v=7"></script>
+    <script defer src="../../js/data.js?v=8"></script>
+    <script defer src="../../js/app.js?v=8"></script>
 </body>
 </html>

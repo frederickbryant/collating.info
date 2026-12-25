@@ -100,6 +100,11 @@ html {
   font-family: var(--font-mono);
 }
 
+html.is-loading,
+html.is-loading body {
+  overflow: hidden !important;
+}
+
 /* Only hide native cursor when custom glass cursor is actively enabled by JS on desktop */
 @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
   html.custom-cursor-active,
