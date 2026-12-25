@@ -1,24 +1,55 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" class="h-full antialiased">
 <head>
-    <meta charset="utf-8">
-    <title>collating.info</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — collating.info</title>
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <!-- High-Priority Theme Detection -->
     <script>
-        // Simple and immediate redirect to the home page for any 404 errors
-        window.location.replace("/");
+        (function() {
+            localStorage.removeItem('theme');
+            const media = window.matchMedia('(prefers-color-scheme: dark)');
+            document.documentElement.classList.toggle('dark-mode', media.matches);
+            if (typeof media.addEventListener === 'function') {
+                media.addEventListener('change', function(e) {
+                    document.documentElement.classList.toggle('dark-mode', e.matches);
+                });
+            }
+        })();
     </script>
-    <meta http-equiv="refresh" content="0; url=/">
+
+    <link rel="stylesheet" href="/css/style.css?v=7">
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-LDV4R9R3S5"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', 'G-LDV4R9R3S5');
-    </script> 
+    </script>
 </head>
-<body>
-    <p>Redirecting to <a href="/">collating.info</a>...</p>
+<body class="min-h-screen flex flex-col items-center justify-center p-8 selection:bg-accent selection:text-background">
+    <main class="container-constrained flex justify-center">
+        <div class="glass-panel max-w-xl w-full p-8 md:p-12 flex flex-col items-start gap-6">
+            <div class="text-[12px] uppercase tracking-widest text-accent opacity-50 font-mono">
+                Error 404
+            </div>
+            <h1 class="font-mono text-3xl md:text-6xl font-normal tracking-tight leading-[1.05] text-accent">
+                Page not found
+            </h1>
+            <p class="text-[16px] leading-relaxed font-mono text-foreground/80">
+                The entry or link you requested doesn’t exist or may have moved.
+            </p>
+            <div class="pt-8 mt-0 w-full relative">
+                <a href="/" class="nav-back text-accent">
+                    <span class="nav-icon">←</span> <span class="nav-label">Return to archive</span>
+                </a>
+            </div>
+        </div>
+    </main>
 </body>
 </html>
